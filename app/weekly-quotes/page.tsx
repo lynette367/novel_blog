@@ -3,7 +3,7 @@ import type { Metadata, Route } from "next";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { getAllWeeklyQuotes } from "@/lib/novels";
-import { absoluteUrl, SITE_NAME, SITE_URL } from "@/lib/siteMetadata";
+import { absoluteUrl, DEFAULT_OG_IMAGE, SITE_NAME } from "@/lib/siteMetadata";
 
 export const dynamic = "force-static";
 
@@ -11,7 +11,7 @@ const canonicalPath = "/weekly-quotes";
 const pageTitle = "Weekly Danmei Quotes & Cultural Insights";
 const pageDescription =
   "Explore memorable lines, cultural notes, and literary insights from Chinese Danmei and BL novels including Big Brother by Priest and Kowloon Walled City stories.";
-const defaultOgImage = `${SITE_URL}/assets/images/immigrating-to-the-jurassic.jpg`;
+const defaultOgImage = DEFAULT_OG_IMAGE;
 
 export const metadata: Metadata = {
   title: pageTitle,

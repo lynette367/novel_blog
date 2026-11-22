@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import "./globals.css";
-import { SITE_NAME, SITE_URL } from "@/lib/siteMetadata";
+import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/siteMetadata";
 
 const defaultDescription =
   "Your destination for high-quality Chinese Danmei and Asian BL web novels. Discover captivating stories, daily updates, and completed chapters in English.";
-const defaultOgImage = `${SITE_URL}/assets/images/immigrating-to-the-jurassic.jpg`;
+const defaultOgImage = DEFAULT_OG_IMAGE;
 
 // 1. 正确配置 Viewport（支持无障碍手势缩放，提升 Lighthouse/移动端评分）
 export const viewport: Viewport = {

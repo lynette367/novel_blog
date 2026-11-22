@@ -19,6 +19,7 @@ export const loreArticles: LoreArticle[] = [
     category: "Chinese Mythology · Heaven Official's Blessing",
     summary:
       "How traditional Chinese beliefs make gods through merit, how the heavenly court corrupts that ideal, and how Xie Lian redefines compassion.",
+    imageKey: "heaven-officials-blessing",
   },
   {
     slug: "triad-ranks",

@@ -8,7 +8,8 @@ import {
   getLatestPolishedChapters,
 } from "@/lib/novels";
 import { BL_RECS_PATH, clusterPath, clusters } from "@/lib/bl-recs";
-import { absoluteUrl, SITE_NAME } from "@/lib/siteMetadata";
+import { getEditorialImage } from "@/lib/editorial-images";
+import { absoluteUrl, DEFAULT_OG_IMAGE, SITE_NAME } from "@/lib/siteMetadata";
 import siteConfig from "@/site.config";
 
 const getCachedHeroFeaturedNovel = cache(getHeroFeaturedNovel);
@@ -76,12 +77,14 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const [rawHeroNovel, recentChapters] = await Promise.all([
+  const [rawHeroNovel, recentChapters, fallbackHeroAsset] = await Promise.all([
     getCachedHeroFeaturedNovel(),
     getLatestPolishedChapters(4),
+    getEditorialImage("primitive-regress"),
   ]);
 
-  const heroImage = rawHeroNovel?.coverImage || "/assets/images/primitive-regress.jpg";
+  const heroImage =
+    rawHeroNovel?.coverImage || fallbackHeroAsset?.url || DEFAULT_OG_IMAGE;
   const heroNovelTitle = rawHeroNovel?.title || "Featured Chinese Danmei Novel";
 
   const sameAs = [
@@ -207,7 +210,28 @@ export default async function HomePage() {
               </div>
 
               <ul className="divide-y divide-[#f7c6d9]/70 list-none p-0 m-0">
-                {clusters.slice(0, 5).map((cluster) => (
+                <li>
+                  <Link
+                    href={"/bl-recs/grandmaster-of-demonic-cultivation/" as Route}
+                    className="group flex items-center justify-between gap-3 py-3.5 no-underline transition-colors"
+                  >
+                    <div className="min-w-0">
+                      <span className="block text-[11px] font-semibold uppercase tracking-widest text-[#f4a7b9]">
+                        Xianxia · Featured Review
+                      </span>
+                      <span className="mt-0.5 block font-serif text-sm sm:text-base font-medium text-[#2b1f2d] leading-snug transition-colors group-hover:text-[#f4a7b9] line-clamp-2">
+                        Grandmaster of Demonic Cultivation: A Story of Righteousness and Love
+                      </span>
+                    </div>
+                    <span
+                      aria-hidden="true"
+                      className="shrink-0 text-sm text-[#f4a7b9] transition-transform duration-200 group-hover:translate-x-1"
+                    >
+                      →
+                    </span>
+                  </Link>
+                </li>
+                {clusters.slice(0, 4).map((cluster) => (
                   <li key={cluster.slug}>
                     <Link
                       href={`${clusterPath(cluster.slug)}/` as Route}

@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { getNovels, getNovelChapters, getAllWeeklyQuoteSlugs } from "@/lib/novels";
 import { SITE_URL } from "@/lib/siteMetadata";
 import { clusters, BL_RECS_PATH, clusterPath } from "@/lib/bl-recs";
+import { novelProfilePath, novelProfiles } from "@/lib/novel-profiles";
 import { loreArticles, loreArticlePath } from "@/lib/lore/articles";
 export const dynamic = "force-static";
 // 无论来源是环境变量还是 SITE_URL 兜底值，统一去掉末尾斜杠，
@@ -40,6 +41,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     url: withOrigin(clusterPath(cluster.slug)),
   }));
 
+  // Indexable Novel Profiles under /bl-recs/ (only profiles marked indexable: true)
+  const novelProfileRoutes: MetadataRoute.Sitemap = novelProfiles
+    .filter((profile) => profile.indexable)
+    .map((profile) => ({
+      url: withOrigin(novelProfilePath(profile.slug)),
+    }));
+
   // Weekly Quotes detail pages
   const quoteRoutes: MetadataRoute.Sitemap = quoteSlugs.map((slug) => ({
     url: withOrigin(`/weekly-quotes/${slug}`),
@@ -62,5 +70,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   }
 
-  return [...baseRoutes, ...loreRoutes, ...recsRoutes, ...quoteRoutes, ...novelRoutes];
+  return [
+    ...baseRoutes,
+    ...loreRoutes,
+    ...recsRoutes,
+    ...novelProfileRoutes,
+    ...quoteRoutes,
+    ...novelRoutes,
+  ];
 }

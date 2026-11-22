@@ -6,7 +6,8 @@ import {
   clusterPath,
   clusters,
 } from "@/lib/bl-recs";
-import { SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/siteMetadata";
+import { novelProfilePath, novelProfiles } from "@/lib/novel-profiles";
+import { DEFAULT_OG_IMAGE, SITE_NAME, absoluteUrl } from "@/lib/siteMetadata";
 
 const title = "BL Novel Recs & Chinese Danmei Translation Finder";
 const description =
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     title,
     description,
-    images: [{ url: `${SITE_URL}/assets/images/immigrating-to-the-jurassic.jpg`, width: 1200, height: 630 }],
+    images: [{ url: DEFAULT_OG_IMAGE, width: 1200, height: 630 }],
   },
 };
 
@@ -75,6 +76,9 @@ export default function BLRecsPillarPage() {
               <a href="#lists" className={primaryButton}>
                 Browse the Lists ↓
               </a>
+              <a href="#profiles" className={secondaryButton}>
+                Novel Profiles ({novelProfiles.length})
+              </a>
               <a href="#find-it" className={secondaryButton}>
                 Looking for a Specific Novel?
               </a>
@@ -115,6 +119,48 @@ export default function BLRecsPillarPage() {
               <div className="py-5 text-sm text-brand-ink/45">
                 More recommendation lists coming soon.
               </div>
+            </div>
+          </section>
+
+          <section className="mt-16 scroll-mt-24" id="profiles" aria-labelledby="profiles-heading">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-ink/50">
+              Danmei Archive · {novelProfiles.length} Titles
+            </p>
+            <h2 id="profiles-heading" className="mt-2 text-2xl font-bold">
+              Novel Profiles
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-brand-ink/65">
+              Quick profiles of popular Chinese danmei novels—author details,
+              genres, overviews, English translation status, and ways to express
+              reader interest.
+            </p>
+
+            <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-x-8 divide-y sm:divide-y-0 border-y border-card-border">
+              {novelProfiles.map((profile) => (
+                <Link
+                  key={profile.slug}
+                  href={`${novelProfilePath(profile.slug)}/` as Route}
+                  className="group flex items-start justify-between gap-4 py-4 sm:border-b sm:border-card-border/70 transition hover:bg-brand-blush/25 no-underline"
+                >
+                  <div className="min-w-0">
+                    <h3 className="font-serif text-base font-bold text-[#2b1f2d] leading-snug group-hover:text-brand-pinkdeep transition-colors">
+                      {profile.title}
+                    </h3>
+                    <p className="mt-0.5 text-xs text-brand-ink/55">
+                      <span lang="zh">{profile.originalTitle}</span> · {profile.author}
+                    </p>
+                    <p className="mt-1 text-xs text-[#9c3f5d]/80">
+                      {profile.genres.slice(0, 3).join(" · ")}
+                    </p>
+                  </div>
+                  <span
+                    aria-hidden="true"
+                    className="shrink-0 pt-0.5 text-base text-brand-ink/40 transition group-hover:translate-x-1 group-hover:text-brand-pinkdeep"
+                  >
+                    →
+                  </span>
+                </Link>
+              ))}
             </div>
           </section>
 

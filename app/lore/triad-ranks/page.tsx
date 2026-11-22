@@ -21,13 +21,13 @@ import {
   type EvidenceLevel,
   type HistoryClaim,
 } from "@/lib/lore/triad-history";
-import { absoluteUrl, SITE_URL } from "@/lib/siteMetadata";
+import { absoluteUrl, DEFAULT_OG_IMAGE } from "@/lib/siteMetadata";
 
 export const dynamic = "force-static";
 
 // ─── Metadata ────────────────────────────────────────────────────────────────
 
-const defaultOgImage = `${SITE_URL}/assets/images/immigrating-to-the-jurassic.jpg`;
+const defaultOgImage = DEFAULT_OG_IMAGE;
 
 const PAGE_TITLE = "Hong Kong Triad Ranks Explained: History vs. the Novel | Wo Hing Society Lore";
 const PAGE_DESCRIPTION =

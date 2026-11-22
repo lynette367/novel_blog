@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ContactForm } from "@/components/contact-form";
-import { absoluteUrl, SITE_NAME, SITE_URL } from "@/lib/siteMetadata";
+import { absoluteUrl, DEFAULT_OG_IMAGE, SITE_NAME } from "@/lib/siteMetadata";
 
-const defaultOgImage = `${SITE_URL}/assets/images/immigrating-to-the-jurassic.jpg`;
+const defaultOgImage = DEFAULT_OG_IMAGE;
 
 export const metadata: Metadata = {
   title: "Contact & About Us",

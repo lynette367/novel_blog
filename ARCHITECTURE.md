@@ -250,7 +250,7 @@ novel_blog/
 - **Canonical 与 Open Graph URL**：统一使用 `absoluteUrl("/lore/<slug>/")`（保留末尾斜杠，与 `next.config.ts` 的 `trailingSlash: true` 及 `sitemap.ts` 完全对齐）。
 - **Meta 必备字段**：
   - 明确的 `title` 与 `description`（遵循 SERP 安全长度，避免被截断）。
-  - `openGraph`（`type: "article"`、`siteName: SITE_NAME`、1200×630 分享图；若文章无专属 OG 图，使用 `${SITE_URL}/assets/images/immigrating-to-the-jurassic.jpg` 兜底）与 `twitter`（`summary_large_image`）。
+  - `openGraph`（`type: "article"`、`siteName: SITE_NAME`、1200×630 分享图；若文章无专属 OG 图，使用 `lib/siteMetadata.ts` 的 `DEFAULT_OG_IMAGE` 兜底）与 `twitter`（`summary_large_image`）。
 - **JSON-LD 结构化数据**：注入 `Article`（或专题适用的 `DefinedTermSet`/`FAQPage`）与 `BreadcrumbList`（序列化时执行 `.replace(/</g, "\\u003c")` 转义；`BreadcrumbList` 仅包含真实可访问 URL）。
 - **行文风格**：面向普通英语读者，采用自然流畅的日常英语表达，避免生僻学术词汇和过于复杂的长难句。
 

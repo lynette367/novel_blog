@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata, Route } from "next";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { absoluteUrl, SITE_NAME, SITE_URL } from "@/lib/siteMetadata";
+import { absoluteUrl, DEFAULT_OG_IMAGE, SITE_NAME } from "@/lib/siteMetadata";
 import {
   getAllWeeklyQuoteSlugs,
   getWeeklyQuoteBySlug,
@@ -121,7 +121,7 @@ export async function generateMetadata({
       publishedTime: quote.publishedAt,
       images: [
         {
-          url: `${SITE_URL}/assets/images/immigrating-to-the-jurassic.jpg`,
+          url: DEFAULT_OG_IMAGE,
           width: 1200,
           height: 630,
         },
@@ -131,7 +131,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: quote.title,
       description: seoDescription,
-      images: [`${SITE_URL}/assets/images/immigrating-to-the-jurassic.jpg`],
+      images: [DEFAULT_OG_IMAGE],
     },
   };
 }

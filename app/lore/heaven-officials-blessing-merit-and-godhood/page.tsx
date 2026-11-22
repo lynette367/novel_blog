@@ -9,13 +9,14 @@ import {
     LoreToc,
     type LoreTocItem,
 } from "@/components/lore/lore-article-components";
-import { absoluteUrl, SITE_NAME, SITE_URL } from "@/lib/siteMetadata";
+import { getEditorialImage } from "@/lib/editorial-images";
+import { absoluteUrl, DEFAULT_OG_IMAGE, SITE_NAME } from "@/lib/siteMetadata";
 
 export const dynamic = "force-static";
 
 const SLUG = "heaven-officials-blessing-merit-and-godhood";
 const PATH = `/lore/${SLUG}/`;
-const defaultOgImage = `${SITE_URL}/assets/images/immigrating-to-the-jurassic.jpg`;
+const EDITORIAL_IMAGE_KEY = "heaven-officials-blessing";
 
 const H1_TITLE =
     "Merit, Godhood, and Xie Lian: The Chinese Belief Behind Heaven Official's Blessing";
@@ -24,45 +25,50 @@ const PAGE_TITLE =
 const PAGE_DESCRIPTION =
     "Explore the Chinese belief behind Heaven Official's Blessing: how gods are made through merit, how the heavenly court corrupts this ideal, and how Xie Lian redefines compassion.";
 
-export const metadata: Metadata = {
-    title: PAGE_TITLE,
-    description: PAGE_DESCRIPTION,
-    keywords: [
-        "Heaven Official's Blessing",
-        "TGCF",
-        "Xie Lian",
-        "merit and godhood",
-        "Chinese mythology",
-        "Chinese folk religion",
-        "Daoist folklore",
-        "danmei cultural analysis",
-        "Hua Cheng",
-    ],
-    alternates: {
-        canonical: absoluteUrl(PATH),
-    },
-    openGraph: {
+export async function generateMetadata(): Promise<Metadata> {
+    const tgcfAsset = await getEditorialImage(EDITORIAL_IMAGE_KEY);
+    const ogImageUrl = tgcfAsset?.ogUrl ?? DEFAULT_OG_IMAGE;
+
+    return {
         title: PAGE_TITLE,
         description: PAGE_DESCRIPTION,
-        url: absoluteUrl(PATH),
-        siteName: SITE_NAME,
-        type: "article",
-        images: [
-            {
-                url: defaultOgImage,
-                width: 1200,
-                height: 630,
-                alt: PAGE_TITLE,
-            },
+        keywords: [
+            "Heaven Official's Blessing",
+            "TGCF",
+            "Xie Lian",
+            "merit and godhood",
+            "Chinese mythology",
+            "Chinese folk religion",
+            "Daoist folklore",
+            "danmei cultural analysis",
+            "Hua Cheng",
         ],
-    },
-    twitter: {
-        card: "summary_large_image",
-        title: PAGE_TITLE,
-        description: PAGE_DESCRIPTION,
-        images: [defaultOgImage],
-    },
-};
+        alternates: {
+            canonical: absoluteUrl(PATH),
+        },
+        openGraph: {
+            title: PAGE_TITLE,
+            description: PAGE_DESCRIPTION,
+            url: absoluteUrl(PATH),
+            siteName: SITE_NAME,
+            type: "article",
+            images: [
+                {
+                    url: ogImageUrl,
+                    width: 1200,
+                    height: 630,
+                    alt: tgcfAsset?.alt || PAGE_TITLE,
+                },
+            ],
+        },
+        twitter: {
+            card: "summary_large_image",
+            title: PAGE_TITLE,
+            description: PAGE_DESCRIPTION,
+            images: [ogImageUrl],
+        },
+    };
+}
 
 const TOC_ITEMS: LoreTocItem[] = [
     {
@@ -354,8 +360,9 @@ function ThreeAscensionsDiagram() {
     );
 }
 
-export default function HeavenOfficialsBlessingMeritPage() {
+export default async function HeavenOfficialsBlessingMeritPage() {
     const canonicalUrl = absoluteUrl(PATH);
+    const tgcfAsset = await getEditorialImage(EDITORIAL_IMAGE_KEY);
 
     const jsonLd = [
         {
@@ -488,6 +495,17 @@ export default function HeavenOfficialsBlessingMeritPage() {
                         <blockquote className="mt-6 border-l-4 border-[#f4a7b9] bg-[#fff9f2] rounded-r-xl px-5 py-4 font-serif italic text-lg sm:text-xl text-[#2b1f2d]">
                             What does it really mean to deserve becoming a god?
                         </blockquote>
+
+                        {tgcfAsset && (
+                            <LoreFigure
+                                src={tgcfAsset.url}
+                                alt={tgcfAsset.alt}
+                                width={tgcfAsset.width}
+                                height={tgcfAsset.height}
+                                caption="Heaven Official's Blessing (天官赐福) — Xie Lian's journey from fallen prince to scrap-collecting god."
+                                className="max-w-sm mx-auto"
+                            />
+                        )}
                     </section>
 
                     {/* Section 1 */}

@@ -2,7 +2,7 @@ import type { Metadata, Route } from "next";
 import Link from "next/link";
 import { FinderPanel } from "@/components/finder-panel";
 import { BL_RECS_PATH, clusterPath } from "@/lib/bl-recs";
-import { SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/siteMetadata";
+import { DEFAULT_OG_IMAGE, SITE_NAME, absoluteUrl } from "@/lib/siteMetadata";
 
 export const dynamic = "force-static";
 
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     description,
     images: [
       {
-        url: `${SITE_URL}/assets/images/immigrating-to-the-jurassic.jpg`,
+        url: DEFAULT_OG_IMAGE,
         width: 1200,
         height: 630,
       },
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title,
     description,
-    images: [`${SITE_URL}/assets/images/immigrating-to-the-jurassic.jpg`],
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 

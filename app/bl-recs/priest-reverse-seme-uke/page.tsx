@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { FinderPanel } from "@/components/finder-panel";
 import { clusterPath } from "@/lib/bl-recs";
-import { SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/siteMetadata";
+import { DEFAULT_OG_IMAGE, SITE_NAME, absoluteUrl } from "@/lib/siteMetadata";
 
 export const dynamic = "force-static";
 
@@ -106,7 +106,7 @@ export const metadata: Metadata = {
     type: "article",
     images: [
       {
-        url: `${SITE_URL}/assets/images/immigrating-to-the-jurassic.jpg`,
+        url: DEFAULT_OG_IMAGE,
         width: 1200,
         height: 630,
       },

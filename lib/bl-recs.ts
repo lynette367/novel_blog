@@ -7,7 +7,7 @@ export type Recommendation = {
   body: string[];
   tags: string[];
   cover?: {
-    src: string;
+    imageKey: string;
     title: string;
     caption: string;
     alt: string;
@@ -23,7 +23,7 @@ export const recommendations: Recommendation[] = [
     hook:
       "A doctor falls into an alien Jurassic world and unexpectedly finds a home with a top predator.",
     cover: {
-      src: "/assets/images/immigrating-to-the-jurassic.jpg",
+      imageKey: "migrating-to-the-jurassic",
       title: "Destiny Encounter in the Jurassic",
       caption:
         "“An unexpected fall into a prehistoric paradise, starting a cozy life with a fierce yet pouty apex predator.”",
@@ -44,7 +44,7 @@ export const recommendations: Recommendation[] = [
     hook:
       "The romance continues after the big adventure, when living together becomes the real challenge.",
     cover: {
-      src: "/assets/images/return-to-the-jurassic.jpg",
+      imageKey: "return-to-the-jurassic",
       title: "Sweet Interstellar Domesticity",
       caption:
         "“When human common sense gets flipped upside down—surviving hilarious alien marriage classes and grocery runs.”",
@@ -66,7 +66,7 @@ export const recommendations: Recommendation[] = [
     hook:
       "A harmless flower gift becomes a full-scale interplanetary courtship because two species have completely different ideas about romance.",
     cover: {
-      src: "/assets/images/the-marshal-in-full-bloom.jpg",
+      imageKey: "the-marshal-in-full-bloom",
       title: "The Marshal's Floral Proposal",
       caption:
         "“A chaotic interstellar romance triggered by a misunderstanding over a glowing, sneezing-inducing exotic flower.”",
@@ -88,7 +88,7 @@ export const recommendations: Recommendation[] = [
     hook:
       "A human soul awakens inside a dinosaur egg and grows up in a prehistoric community surrounded by an affectionate family.",
     cover: {
-      src: "/assets/images/primitive-regress.jpg",
+      imageKey: "primitive-regress",
       title: "Warmth of the Primitive Tribe",
       caption:
         "“Hatching as a hairless little chick in a prehistoric world, surrounded by the ultimate doting dinosaur dads.”",
@@ -110,7 +110,7 @@ export const recommendations: Recommendation[] = [
     hook:
       "A lonely human child is adopted by a group of former war machines and eventually grows into a life-changing partnership.",
     cover: {
-      src: "/assets/images/No-Afterlife.jpg",
+      imageKey: "there-is-no-afterlife",
       title: "A Starry Galaxy Fairy Tale",
       caption:
         "“Raised by gentle war machines on a deserted planet, finding a lifetime of healing beneath a sea of stars.”",

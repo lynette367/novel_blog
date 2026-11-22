@@ -3,7 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { FinderPanel } from "@/components/finder-panel";
 import { BL_RECS_PATH, clusterPath, recommendations } from "@/lib/bl-recs";
-import { SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/siteMetadata";
+import { getEditorialImage, getEditorialImages } from "@/lib/editorial-images";
+import { DEFAULT_OG_IMAGE, SITE_NAME, absoluteUrl } from "@/lib/siteMetadata";
+
+export const dynamic = "force-static";
 
 const SLUG = "healing-sci-fi-bl-novels";
 const PATH = clusterPath(SLUG);
@@ -19,34 +22,45 @@ const title = "Healing Sci-Fi BL Novels: 5 Cozy Chinese Danmei Picks";
 const description =
   "Five healing sci-fi BL novels by Yue Xia Sang: dinosaur-world romance, found family, alien courtship and robot parents. Cozy Chinese danmei, plus help finding any title.";
 
-export const metadata: Metadata = {
-  title: '5 Warm & Healing BL Novels Worth Adding to Your Reading List',
-  description: 'Discover the ultimate cozy and heartwarming Chinese danmei novels. From sweet prehistoric dinosaur worlds to star-spanning found families by Yue Xia Sang, find your next favorite fluffy romance.',
-  alternates: { canonical: absoluteUrl(PATH) },
-  openGraph: {
-    type: "article",
-    url: absoluteUrl(PATH),
-    siteName: SITE_NAME,
-    title,
-    description,
-    images: [
-      {
-        url: `${SITE_URL}/assets/images/immigrating-to-the-jurassic.jpg`,
-        width: 1408,
-        height: 768,
-        alt: "Destiny Encounter in the Jurassic",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    images: [`${SITE_URL}/assets/images/immigrating-to-the-jurassic.jpg`],
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const ogAsset = await getEditorialImage("migrating-to-the-jurassic");
+  const ogImageUrl = ogAsset?.ogUrl ?? DEFAULT_OG_IMAGE;
 
-export default function HealingSciFiBLNovelsPage() {
+  return {
+    title: "5 Warm & Healing BL Novels Worth Adding to Your Reading List",
+    description:
+      "Discover the ultimate cozy and heartwarming Chinese danmei novels. From sweet prehistoric dinosaur worlds to star-spanning found families by Yue Xia Sang, find your next favorite fluffy romance.",
+    alternates: { canonical: absoluteUrl(PATH) },
+    openGraph: {
+      type: "article",
+      url: absoluteUrl(PATH),
+      siteName: SITE_NAME,
+      title,
+      description,
+      images: [
+        {
+          url: ogImageUrl,
+          width: 1200,
+          height: 630,
+          alt: ogAsset?.title || "Destiny Encounter in the Jurassic",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [ogImageUrl],
+    },
+  };
+}
+
+export default async function HealingSciFiBLNovelsPage() {
+  const imageKeys = recommendations
+    .map((book) => book.cover?.imageKey)
+    .filter((k): k is string => Boolean(k));
+  const editorialImages = await getEditorialImages(imageKeys);
+
   const jsonLd = [
     {
       "@context": "https://schema.org",
@@ -55,25 +69,28 @@ export default function HealingSciFiBLNovelsPage() {
       description:
         "Five Chinese danmei and BL novels for readers who enjoy healing stories, science fiction, found family, and unusual worldbuilding.",
       numberOfItems: recommendations.length,
-      itemListElement: recommendations.map((book, index) => ({
-        "@type": "ListItem",
-        position: index + 1,
-        name: book.title,
-        url: `${absoluteUrl(PATH)}#${book.number}`,
-        ...(book.cover
-          ? {
-            image: {
-              "@type": "ImageObject",
-              url: `${SITE_URL}${book.cover.src}`,
-              name: book.cover.title,
-              caption: book.cover.caption,
-              description: book.cover.alt,
-              width: 1408,
-              height: 768,
-            },
-          }
-          : {}),
-      })),
+      itemListElement: recommendations.map((book, index) => {
+        const asset = book.cover ? editorialImages[book.cover.imageKey] : undefined;
+        return {
+          "@type": "ListItem",
+          position: index + 1,
+          name: book.title,
+          url: `${absoluteUrl(PATH)}#${book.number}`,
+          ...(book.cover && asset
+            ? {
+                image: {
+                  "@type": "ImageObject",
+                  url: asset.url,
+                  name: book.cover.title,
+                  caption: book.cover.caption,
+                  description: book.cover.alt,
+                  width: asset.width ?? 1408,
+                  height: asset.height ?? 768,
+                },
+              }
+            : {}),
+        };
+      }),
     },
     {
       "@context": "https://schema.org",
@@ -176,7 +193,7 @@ export default function HealingSciFiBLNovelsPage() {
 
                 <p className="blogBookHook">{book.hook}</p>
 
-                {book.cover ? (
+                {book.cover && editorialImages[book.cover.imageKey] ? (
                   <figure
                     className="blogBookFigure"
                     itemScope
@@ -186,11 +203,11 @@ export default function HealingSciFiBLNovelsPage() {
                     <meta itemProp="description" content={book.cover.alt} />
                     <div className="blogBookImageFrame">
                       <Image
-                        src={book.cover.src}
+                        src={editorialImages[book.cover.imageKey].url}
                         alt={book.cover.alt}
                         title={book.cover.title}
-                        width={1408}
-                        height={768}
+                        width={editorialImages[book.cover.imageKey].width ?? 1408}
+                        height={editorialImages[book.cover.imageKey].height ?? 768}
                         sizes="(max-width: 768px) 100vw, 460px"
                         priority={index === 0}
                         className="blogBookImg"

@@ -2,7 +2,8 @@ import type { Metadata, Route } from "next";
 import Link from "next/link";
 import { FinderPanel } from "@/components/finder-panel";
 import { BL_RECS_PATH, clusterPath } from "@/lib/bl-recs";
-import { SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/siteMetadata";
+import { getEditorialImage } from "@/lib/editorial-images";
+import { DEFAULT_OG_IMAGE, SITE_NAME, absoluteUrl } from "@/lib/siteMetadata";
 
 export const dynamic = "force-static";
 
@@ -13,33 +14,38 @@ const title = "Song Yuzhang (宋玉章): A Beautiful Fraud Worth Reading";
 const description =
     "A danmei recommendation for Song Yuzhang—a Republic-era 万人迷 BL novel with a beautiful con man, razor-sharp romantic tension, and a choice that turns a great guilty pleasure into an unforgettable story.";
 
-export const metadata: Metadata = {
-    title,
-    description,
-    alternates: {
-        canonical: absoluteUrl(PATH),
-    },
-    openGraph: {
-        type: "article",
-        url: absoluteUrl(PATH),
-        siteName: SITE_NAME,
+export async function generateMetadata(): Promise<Metadata> {
+    const ogAsset = await getEditorialImage("song-yuzhang");
+    const ogImageUrl = ogAsset?.ogUrl ?? DEFAULT_OG_IMAGE;
+
+    return {
         title,
         description,
-        images: [
-            {
-                url: `${SITE_URL}/assets/images/song-yuzhang.jpeg`,
-                width: 1200,
-                height: 630,
-            },
-        ],
-    },
-    twitter: {
-        card: "summary_large_image",
-        title,
-        description,
-        images: [`${SITE_URL}/assets/images/song-yuzhang.jpeg`],
-    },
-};
+        alternates: {
+            canonical: absoluteUrl(PATH),
+        },
+        openGraph: {
+            type: "article",
+            url: absoluteUrl(PATH),
+            siteName: SITE_NAME,
+            title,
+            description,
+            images: [
+                {
+                    url: ogImageUrl,
+                    width: 1200,
+                    height: 630,
+                },
+            ],
+        },
+        twitter: {
+            card: "summary_large_image",
+            title,
+            description,
+            images: [ogImageUrl],
+        },
+    };
+}
 
 const book = {
     title: "Song Yuzhang (宋玉章)",
