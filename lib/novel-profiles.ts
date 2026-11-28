@@ -37,6 +37,8 @@ export type NovelProfile = {
   translationNote: string;
   /** Keep false initially so archive profiles stay noindex and out of sitemap until expanded. */
   indexable?: boolean;
+  /** True when this slug has its own standalone static route under app/bl-recs/<slug>/page.tsx. */
+  standalone?: boolean;
   /** Optional Sanity editorialImage.key for future cover/banner reuse. */
   imageKey?: string;
   relatedLinks?: NovelProfileRelatedLink[];
@@ -99,7 +101,8 @@ export const novelProfiles: NovelProfile[] = [
     ],
     translationNote:
       "Not currently being translated on Cross The Line. Officially licensed in English in print and digital editions.",
-    indexable: false,
+    indexable: true,
+    standalone: true,
     relatedLinks: [
       {
         href: "/lore/heaven-officials-blessing-merit-and-godhood/",

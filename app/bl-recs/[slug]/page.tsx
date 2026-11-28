@@ -18,7 +18,9 @@ type PageParams = {
 };
 
 export async function generateStaticParams(): Promise<PageParams[]> {
-  return novelProfiles.map((profile) => ({ slug: profile.slug }));
+  return novelProfiles
+    .filter((profile) => !profile.standalone)
+    .map((profile) => ({ slug: profile.slug }));
 }
 
 export async function generateMetadata({
