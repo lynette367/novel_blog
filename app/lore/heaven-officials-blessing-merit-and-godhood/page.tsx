@@ -16,6 +16,7 @@ export const dynamic = "force-static";
 
 const SLUG = "heaven-officials-blessing-merit-and-godhood";
 const PATH = `/lore/${SLUG}/`;
+const HERO_IMAGE_KEY = "tgcf-three-thousand-lanterns";
 const EDITORIAL_IMAGE_KEY = "heaven-officials-blessing";
 
 const H1_TITLE =
@@ -26,8 +27,8 @@ const PAGE_DESCRIPTION =
     "Explore the Chinese belief behind Heaven Official's Blessing: how gods are made through merit, how the heavenly court corrupts this ideal, and how Xie Lian redefines compassion.";
 
 export async function generateMetadata(): Promise<Metadata> {
-    const tgcfAsset = await getEditorialImage(EDITORIAL_IMAGE_KEY);
-    const ogImageUrl = tgcfAsset?.ogUrl ?? DEFAULT_OG_IMAGE;
+    const heroAsset = await getEditorialImage(HERO_IMAGE_KEY);
+    const ogImageUrl = heroAsset?.ogUrl ?? DEFAULT_OG_IMAGE;
 
     return {
         title: PAGE_TITLE,
@@ -57,7 +58,7 @@ export async function generateMetadata(): Promise<Metadata> {
                     url: ogImageUrl,
                     width: 1200,
                     height: 630,
-                    alt: tgcfAsset?.alt || PAGE_TITLE,
+                    alt: heroAsset?.alt || PAGE_TITLE,
                 },
             ],
         },
@@ -362,7 +363,10 @@ function ThreeAscensionsDiagram() {
 
 export default async function HeavenOfficialsBlessingMeritPage() {
     const canonicalUrl = absoluteUrl(PATH);
-    const tgcfAsset = await getEditorialImage(EDITORIAL_IMAGE_KEY);
+    const [heroAsset, tgcfAsset] = await Promise.all([
+        getEditorialImage(HERO_IMAGE_KEY),
+        getEditorialImage(EDITORIAL_IMAGE_KEY),
+    ]);
 
     const jsonLd = [
         {
@@ -439,6 +443,11 @@ export default async function HeavenOfficialsBlessingMeritPage() {
                         title={H1_TITLE}
                         description="How traditional Chinese beliefs imagine humans becoming gods through merit, how the heavenly court turns worship into power, and why Xie Lian's three ascensions redefine compassion."
                         cta={{ href: "#article-intro", label: "Start reading ↓" }}
+                        backgroundImage={
+                            heroAsset
+                                ? { url: heroAsset.url, alt: heroAsset.alt }
+                                : undefined
+                        }
                     />
                 }
             >

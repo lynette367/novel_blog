@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { FinderPanel } from "@/components/finder-panel";
 import { clusterPath } from "@/lib/bl-recs";
+import { getEditorialImage, getEditorialImages } from "@/lib/editorial-images";
 import { DEFAULT_OG_IMAGE, SITE_NAME, absoluteUrl } from "@/lib/siteMetadata";
 
 export const dynamic = "force-static";
@@ -21,6 +22,7 @@ const works = [
     title: "Guardian",
     original: "镇魂",
     pair: "Shen Wei × Zhao Yunlan",
+    imageKey: "priest-guardian",
     text:
       "Shen Wei appears gentle, restrained, and unfailingly polite, while Zhao Yunlan is lively, confident, and full of teasing energy. By the usual BL logic, Zhao Yunlan looks like the obvious seme. Then readers discover that Shen Wei is the seme. Some readers even say they watched the drama without realizing Zhao Yunlan was the uke until someone pointed it out.",
   },
@@ -28,6 +30,7 @@ const works = [
     title: "Imperfections",
     original: "残次品",
     pair: "Lin Jingheng × Lu Bixing",
+    imageKey: "priest-imperfections",
     text:
       "Lin Jingheng is an alliance general: ruthless, disciplined, and feared across the Eight Star Systems. Lu Bixing, by comparison, has the softer image of a handsome and slightly naive young man. Readers who rely on appearance and status can easily guess the roles backward. The famous reversal became one of those Priest moments that readers remember years later.",
   },
@@ -35,6 +38,7 @@ const works = [
     title: "Liu Yao: The Revitalization of Fuyao Sect",
     original: "六爻",
     pair: "Yan Zhengming × Cheng Qian",
+    imageKey: "priest-liu-yao",
     text:
       "Cheng Qian is cold, rational, and practically overflowing with A-energy, while Yan Zhengming is slender, beautiful, and much more flamboyant. The contrast makes it easy to assume that Cheng Qian must be the seme. Readers who enter the story with that expectation may find themselves asking the same question again and again: how is Senior Brother Yan the seme?",
   },
@@ -42,6 +46,7 @@ const works = [
     title: "Lie Huo Jiao Chou",
     original: "烈火浇愁",
     pair: "Xuan Ji × Sheng Lingyuan",
+    imageKey: "priest-lie-huo-jiao-chou",
     text:
       "Sheng Lingyuan is an emperor whose power is so overwhelming that even the Heavenly Dao seems determined to strike him down. Xuan Ji, meanwhile, has a name and personality that can initially feel much less intimidating. Yet Sheng Lingyuan is the uke. Some readers only realize how thoroughly their first assumptions were reversed when they reach the extras.",
   },
@@ -49,6 +54,7 @@ const works = [
     title: "Sha Po Lang",
     original: "杀破狼",
     pair: "Gu Yun × Chang Geng",
+    imageKey: "priest-sha-po-lang",
     text:
       "Gu Yun is a famous young commander: confident, charismatic, and larger than life. Chang Geng is polite, composed, and capable of taking care of a household. The usual first impression strongly suggests that Gu Yun should be the seme. Priest once again turns that expectation upside down.",
   },
@@ -56,6 +62,7 @@ const works = [
     title: "Silent Reading",
     original: "默读",
     pair: "Fei Du × Luo Wenzhou",
+    imageKey: "priest-silent-reading",
     text:
       "Fei Du has the polished, flirtatious image that makes many readers instinctively place him in the seme role. Some readers also enter the story with the wrong idea about the central pairing itself. By the time the relationship becomes clear, the original assumptions have to be completely rearranged.",
   },
@@ -79,40 +86,52 @@ const patterns = [
   },
 ];
 
-export const metadata: Metadata = {
-  title: page.title,
-  description: page.description,
-  keywords: [
-    "Priest danmei",
-    "Priest novels",
-    "Priest BL novels",
-    "Priest seme uke",
-    "strong uke",
-    "beautiful seme",
-    "Guardian",
-    "Imperfections",
-    "Sha Po Lang",
-    "Silent Reading",
-    "Liu Yao",
-  ],
-  alternates: {
-    canonical: absoluteUrl(PATH),
-  },
-  openGraph: {
+export async function generateMetadata(): Promise<Metadata> {
+  const ogAsset = await getEditorialImage("priest-guardian");
+  const ogImageUrl = ogAsset?.ogUrl ?? DEFAULT_OG_IMAGE;
+
+  return {
     title: page.title,
     description: page.description,
-    url: absoluteUrl(PATH),
-    siteName: SITE_NAME,
-    type: "article",
-    images: [
-      {
-        url: DEFAULT_OG_IMAGE,
-        width: 1200,
-        height: 630,
-      },
+    keywords: [
+      "Priest danmei",
+      "Priest novels",
+      "Priest BL novels",
+      "Priest seme uke",
+      "strong uke",
+      "beautiful seme",
+      "Guardian",
+      "Imperfections",
+      "Sha Po Lang",
+      "Silent Reading",
+      "Liu Yao",
     ],
-  },
-};
+    alternates: {
+      canonical: absoluteUrl(PATH),
+    },
+    openGraph: {
+      title: page.title,
+      description: page.description,
+      url: absoluteUrl(PATH),
+      siteName: SITE_NAME,
+      type: "article",
+      images: [
+        {
+          url: ogImageUrl,
+          width: 1200,
+          height: 630,
+          alt: ogAsset?.alt || page.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: page.title,
+      description: page.description,
+      images: [ogImageUrl],
+    },
+  };
+}
 
 const lineup = works.map((work, index) => ({
   "@type": "ListItem",
@@ -121,8 +140,9 @@ const lineup = works.map((work, index) => ({
   description: `${work.title} (${work.original}) - ${work.pair}`,
 }));
 
-export default function PriestReverseRolesPage() {
+export default async function PriestReverseRolesPage() {
   const canonicalUrl = absoluteUrl(PATH);
+  const workImages = await getEditorialImages(works.map((w) => w.imageKey));
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -271,47 +291,88 @@ export default function PriestReverseRolesPage() {
                 </h2>
 
                 <ol className="mt-8 divide-y divide-[#f7c6d9]/40 space-y-12">
-                  {works.map((work, index) => (
-                    <li
-                      key={work.title}
-                      id={`work-${index + 1}`}
-                      className="scroll-mt-24 pt-12 first:pt-0"
-                    >
-                      <article>
-                        <header>
-                          <div className="flex items-start gap-4">
-                            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-blush text-sm font-bold text-brand-ink">
-                              {index + 1}
-                            </span>
+                  {works.map((work, index) => {
+                    const img = workImages[work.imageKey];
+                    const isLandscape = (img?.aspectRatio ?? 0) >= 1.3;
 
-                            <div className="min-w-0">
-                              <h3 className="text-2xl font-bold">
-                                {work.title}
-                              </h3>
+                    return (
+                      <li
+                        key={work.title}
+                        id={`work-${index + 1}`}
+                        className="scroll-mt-24 pt-12 first:pt-0"
+                      >
+                        <article>
+                          <header>
+                            <div className="flex items-start gap-4">
+                              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-blush text-sm font-bold text-brand-ink">
+                                {index + 1}
+                              </span>
 
-                              <p className="mt-1 text-sm font-bold text-brand-pinkdeep">
-                                {work.pair}
-                              </p>
+                              <div className="min-w-0">
+                                <h3 className="text-2xl font-bold">
+                                  {work.title}
+                                </h3>
 
-                              <p className="mt-1 text-sm font-medium text-brand-ink/55">
-                                Original: {work.original}
-                              </p>
+                                <p className="mt-1 text-sm font-bold text-brand-pinkdeep">
+                                  {work.pair}
+                                </p>
+
+                                <p className="mt-1 text-sm font-medium text-brand-ink/55">
+                                  Original: {work.original}
+                                </p>
+                              </div>
                             </div>
+                          </header>
+
+                          {img && isLandscape ? (
+                            <>
+                              <figure className="mt-5 overflow-hidden rounded-2xl border border-[#f7c6d9]/60 bg-[#fff9f2] shadow-xs">
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img
+                                  src={img.url}
+                                  alt={img.alt}
+                                  width={img.width}
+                                  height={img.height}
+                                  loading="lazy"
+                                  className="block h-auto w-full max-w-full object-cover"
+                                />
+                              </figure>
+                              <div className="mt-5 text-lg leading-relaxed text-brand-ink/75">
+                                {work.text}
+                              </div>
+                            </>
+                          ) : img ? (
+                            <div className="mt-5 grid grid-cols-1 sm:grid-cols-[200px_1fr] gap-5 sm:gap-6 items-start">
+                              <figure className="mx-auto sm:mx-0 w-full max-w-[200px] overflow-hidden rounded-2xl border border-[#f7c6d9]/60 bg-[#fff9f2] shadow-xs">
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img
+                                  src={img.url}
+                                  alt={img.alt}
+                                  width={img.width}
+                                  height={img.height}
+                                  loading="lazy"
+                                  className="block h-auto w-full max-w-full object-cover"
+                                />
+                              </figure>
+                              <div className="text-lg leading-relaxed text-brand-ink/75">
+                                {work.text}
+                              </div>
+                            </div>
+                          ) : (
+                            <div className="mt-6 text-lg leading-relaxed text-brand-ink/75">
+                              {work.text}
+                            </div>
+                          )}
+
+                          <div className="blogBookAction">
+                            <a href="#find-it" className="findLink">
+                              Want to read this one? We&apos;ll help you find it →
+                            </a>
                           </div>
-                        </header>
-
-                        <div className="mt-6 text-lg leading-relaxed text-brand-ink/75">
-                          {work.text}
-                        </div>
-
-                        <div className="blogBookAction">
-                          <a href="#find-it" className="findLink">
-                            Want to read this one? We&apos;ll help you find it →
-                          </a>
-                        </div>
-                      </article>
-                    </li>
-                  ))}
+                        </article>
+                      </li>
+                    );
+                  })}
                 </ol>
               </section>
 

@@ -7,28 +7,44 @@ export function LoreHero({
   title,
   description,
   cta,
+  backgroundImage,
 }: {
   kicker: string;
   title: React.ReactNode;
   description: string;
   cta?: { href: string; label: string };
+  backgroundImage?: { url: string; alt?: string };
 }) {
   return (
-    <div className="bg-gradient-to-br from-[#2b1f2d] via-[#3a2030] to-[#2b1f2d] border-b border-[#f7c6d9]/20">
-      <div className="page-shell py-14 sm:py-16 text-center">
-        <span className="inline-block text-[10px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[#f4a7b9]/70 mb-4">
+    <div className="relative overflow-hidden bg-gradient-to-br from-[#2b1f2d] via-[#3a2030] to-[#2b1f2d] border-b border-[#f7c6d9]/20">
+      {backgroundImage && (
+        <>
+          <img
+            src={backgroundImage.url}
+            alt={backgroundImage.alt ?? ""}
+            aria-hidden="true"
+            className="absolute inset-0 h-full w-full object-cover object-center"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-b from-[#2b1f2d]/85 via-[#2b1f2d]/65 to-[#2b1f2d]/90"
+          />
+        </>
+      )}
+      <div className="relative z-10 page-shell py-14 sm:py-16 text-center">
+        <span className="inline-block text-[10px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[#f4a7b9]/85 mb-4">
           {kicker}
         </span>
-        <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl text-[#f7c6d9] font-normal leading-tight max-w-4xl mx-auto mb-4">
+        <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl text-[#f7c6d9] font-normal leading-tight max-w-4xl mx-auto mb-4 drop-shadow-sm">
           {title}
         </h1>
-        <p className="text-[#f7c6d9]/75 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed mb-6">
+        <p className="text-[#f7c6d9]/85 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed mb-6">
           {description}
         </p>
         {cta && (
           <a
             href={cta.href}
-            className="inline-flex items-center gap-2 text-[#f4a7b9] border border-[#f4a7b9]/40 px-5 py-2 rounded-full text-sm font-semibold hover:bg-[#f4a7b9]/10 transition-colors no-underline"
+            className="inline-flex items-center gap-2 text-[#f4a7b9] border border-[#f4a7b9]/45 bg-[#2b1f2d]/40 backdrop-blur-[2px] px-5 py-2 rounded-full text-sm font-semibold hover:bg-[#f4a7b9]/15 transition-colors no-underline"
           >
             {cta.label}
           </a>

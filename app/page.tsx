@@ -3,6 +3,7 @@ import { cache } from "react";
 import type { Metadata, Route } from "next";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { FinderPanel } from "@/components/finder-panel";
 import {
   getHeroFeaturedNovel,
   getLatestPolishedChapters,
@@ -151,7 +152,7 @@ export default async function HomePage() {
         {/* Hero: 2/3 Left Banner + 1/3 Right Navigation List */}
         <section
           aria-label="Featured destinations"
-          className="pb-10 sm:pb-12 border-b border-[#f7c6d9] grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-10 items-stretch"
+          className="pb-10 sm:pb-12 grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-10 items-stretch"
         >
           {/* Left 2/3: Large Clickable Banner -> Novel Library */}
           <Link
@@ -195,7 +196,7 @@ export default async function HomePage() {
           </Link>
 
           {/* Right 1/3: BL Recs & Guides Navigation List */}
-          <div className="lg:col-span-1 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-[#f7c6d9] pt-6 lg:pt-0 lg:pl-8">
+          <div className="lg:col-span-1 flex flex-col justify-between">
             <div>
               <div className="flex items-baseline justify-between gap-2 pb-3 border-b-2 border-[#f4a7b9]">
                 <h2 className="font-serif text-lg sm:text-xl font-normal tracking-wide text-[#2b1f2d]">
@@ -275,6 +276,11 @@ export default async function HomePage() {
             </div>
           </div>
         </section>
+
+        {/* B. Danmei Novel Finder */}
+        <div className="py-10 sm:py-12">
+          <FinderPanel variant="home" />
+        </div>
 
         {/* C. Recently Updated */}
         {recentChapters.length > 0 && (
